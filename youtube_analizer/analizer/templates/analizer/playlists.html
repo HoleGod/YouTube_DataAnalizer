@@ -1,0 +1,25 @@
+{% extends "analizer/base.html" %}
+{% block title %}Channel Playlists{% endblock %}
+
+{% block content %}
+<h1>Channel Playlists</h1>
+
+<form method="get" class="mb-4 d-flex gap-2">
+	<input type="text" name="channelId" placeholder="Channel ID" value="{{ channel_id }}" class="form-control">
+	<button class="btn btn-sm btn-secondary">Load</button>
+</form>
+
+{% for pl in playlists %}
+<div class="p-3 rounded shadow-lg mb-3 d-flex gap-3 flex-wrap" style="background-color: #2a2a2a; color: #fff;">
+	<img src="{{ pl.thumbnail }}" width="150" class="rounded">
+	<div class="flex-grow-1">
+		<a href="{% url 'playlist_detail' pl.id %}" class="h5 text-info text-decoration-underline">
+			{{ pl.title }}
+		</a>
+		<p>{{ pl.description|default:"No description" }}</p>
+	</div>
+</div>
+{% empty %}
+<p>No playlists</p>
+{% endfor %}
+{% endblock %}

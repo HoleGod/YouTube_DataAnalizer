@@ -1,0 +1,15 @@
+{% extends "analizer/base.html" %}
+{% block title %}Playlist Detail{% endblock %}
+
+{% block content %}
+<a href="{% url 'channel_playlists' %}?channelId={{ playlist.channel_id }}">
+	← Back
+</a>
+
+<div class="bg-secondary p-4 rounded mt-3">
+	<img src="{{ playlist.thumbnail }}" class="img-fluid mb-3">
+	<p><strong>Title:</strong> {{ playlist.title }}</p>
+	<p><strong>Description:</strong> {{ playlist.description }}</p>
+	<p><strong>Videos:</strong> {{ playlist.videos_count }}</p>
+</div>
+{% endblock %}

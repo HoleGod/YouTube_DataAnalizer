@@ -1,0 +1,22 @@
+{% extends "analizer/base.html" %}
+{% block title %}Channel Info{% endblock %}
+
+{% block content %}
+<h1 class="text-white">Channel Info</h1>
+
+<form method="get" class="mb-3">
+	<input type="text" name="username" placeholder="YouTube username" value="{{ username }}">
+	<button class="btn btn-sm btn-secondary">Get Info</button>
+</form>
+
+{% if channel %}
+<div class="bg-light p-3 rounded">
+	<p class="text-white"><strong>Channel ID:</strong> {{ channel.channel_id }}</p>
+	<p class="text-white"><strong>Title:</strong> {{ channel.title }}</p>
+	<p class="text-white"><strong>Description:</strong> {{ channel.description }}</p>
+	<p class="text-white"><strong>Subscribers:</strong> {{ channel.subscribers }}</p>
+	<p class="text-white"><strong>Views:</strong> {{ channel.views }}</p>
+	<p class="text-white"><strong>Videos:</strong> {{ channel.videos_count }}</p>
+</div>
+{% endif %}
+{% endblock %}
