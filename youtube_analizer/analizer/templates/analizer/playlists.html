@@ -10,7 +10,7 @@
 </form>
 
 {% for pl in playlists %}
-<div class="p-3 rounded shadow-lg mb-3 d-flex gap-3 flex-wrap" style="background-color: #2a2a2a; color: #fff;">
+<div class=" container p-3 rounded shadow-lg mb-3 d-flex gap-3 flex-wrap" style="background-color: #2a2a2a; color: #fff;">
 	<img src="{{ pl.thumbnail }}" width="150" class="rounded">
 	<div class="flex-grow-1">
 		<a href="{% url 'playlist_detail' pl.id %}" class="h5 text-info text-decoration-underline">
